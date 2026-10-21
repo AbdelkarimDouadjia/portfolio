@@ -1,0 +1,14 @@
+#header #menu-responsive ul, .project-main-navigation ul { display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; }
+#header #menu-responsive ul li, .project-main-navigation ul li { margin: 0; padding: 0; }
+#header #menu-responsive ul li a, .project-main-navigation a { text-transform: none; letter-spacing: 0; }
+#header #menu-responsive ul li a:focus-visible, .project-main-navigation a:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
+@media (max-width: 700px) {
+  #header #menu-responsive ul, .repo-page .project-main-navigation ul { gap: 13px; }
+  #header #menu-responsive ul li a, .repo-page .project-main-navigation a { font-size: 11px; }
+  .repo-page .project-home-header .adcker-wordmark { font-size: 21px; }
+}
+@media (max-width: 374px) {
+  #header #menu-responsive ul, .repo-page .project-main-navigation ul { gap: 11px; }
+  #header #menu-responsive ul li a, .repo-page .project-main-navigation a { font-size: 9px; }
+  .repo-page .project-shell { width: calc(100% - 32px); }
+}
