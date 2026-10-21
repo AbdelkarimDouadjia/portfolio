@@ -5,7 +5,7 @@ const crypto = require("node:crypto");
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
 const files = [
-  "index.html", "projects.html", "project-detail.html", "asset-manifest.json",
+  "index.html", "projects.html", "project-detail.html", "about.html", "skills.html", "contact.html", "asset-manifest.json",
   "sw.js", "CNAME", "assets",
   "ChatGPT Image Apr 28, 2026, 07_01_21 PM.png",
   "ChatGPT Image Apr 28, 2026, 07_01_32 PM.png",

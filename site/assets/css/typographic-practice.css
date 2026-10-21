@@ -1,0 +1,47 @@
+.page-content section.typographic-practice { width: 100vw; margin-left: calc(50% - 50vw); padding: 70px max(48px, calc((100vw - 1160px) / 2)) 60px; color: #eee; }
+.practice-type-heading { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 38px; }
+.page-content .practice-type-heading h2 { margin: 0; color: #fff; font: 44px/1.03 "Monument", sans-serif; text-transform: uppercase; letter-spacing: 0; }
+.practice-type-heading h2 em { font: italic 64px/1 Georgia, serif; text-transform: none; }
+.page-content .practice-type-heading > p { margin: 0 0 5px; color: #aaa; font: 15px/1.65 "P", sans-serif; }
+.type-panel-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.type-panel { --type-size: 74px; --type-x: 0px; --type-y: 0px; display: flex; flex-direction: column; position: relative; isolation: isolate; min-width: 0; min-height: 390px; padding: 24px 20px 20px; overflow: hidden; border-radius: 4px; color: #fff; text-decoration: none; letter-spacing: 0; }
+.type-panel--learn { background: linear-gradient(145deg, #183e92, #146c80 70%, #63c0b3); }
+.type-panel--context { background: linear-gradient(145deg, #6a213e, #b94b37 68%, #f1aa70); }
+.type-panel--build { background: linear-gradient(145deg, #c4d3d4, #829ea4 60%, #536d7d); color: #101c22; }
+.type-panel:is(:hover,:focus) { color: #fff; text-decoration: none; }
+.type-panel--build:is(:hover,:focus) { color: #101c22; }
+.type-panel__label { display: block; font: 14px/1.5 "P", sans-serif; color: inherit; }
+.type-panel__foot { display: block; margin-top: auto; padding-top: 20px; color: inherit; font: 10px/1.6 "Courier New", monospace; }
+.type-panel:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.type-art { position: relative; height: 250px; margin-top: 22px; overflow: hidden; pointer-events: none; font: var(--type-size)/1 "Monument", sans-serif; text-transform: uppercase; letter-spacing: 0; }
+.type-art span { display: block; }
+.type-reel { text-align: center; font: inherit; animation: type-reel 8s linear infinite; animation-play-state: paused; }
+.type-panel.is-type-visible .type-reel { animation-play-state: running; }
+.type-reel span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px #ffffffa6; }
+.type-art--learn { transform: rotate(-5deg); }
+.type-art--context { display: flex; flex-direction: column; align-items: center; justify-content: center; transform: translate(var(--type-x), var(--type-y)); transition: transform .3s ease-out; }
+.type-art--context span:first-child { color: transparent; -webkit-text-stroke: 1px #fff; transform: translateX(-18px); }
+.type-art--context span:last-child { transform: translateX(10px); }
+.type-art--build { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 64px; line-height: .94; }
+.type-art--build span { transition: transform .4s ease-out; }
+.type-art--build span:nth-child(2) { color: transparent; -webkit-text-stroke: 1px #101c22; font: italic 64px/.8 Georgia, serif; }
+.type-panel--build:is(:hover,:focus-visible) .type-art--build span:first-child { transform: translateX(-8px) skewX(-8deg); }
+.type-panel--build:is(:hover,:focus-visible) .type-art--build span:last-child { transform: translateX(8px) skewX(8deg); }
+.practice-type-link { display: inline-flex; min-height: 44px; gap: 24px; align-items: center; margin-top: 24px; color: #eee; font: 12px "P", sans-serif; }
+.practice-type-link img { width: 14px; height: 14px; filter: brightness(0) invert(1); transition: transform .2s; }
+.practice-type-link:hover img { transform: translate(3px,-3px); }
+.practice-type-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@keyframes type-reel { to { transform: translateY(calc(var(--type-size) * -2)); } }
+@media (max-width: 1100px) and (min-width: 701px) { .type-panel { --type-size: 54px; } .type-art--build { font-size: 50px; } }
+@media (max-width: 700px) {
+  .page-content section.typographic-practice { padding: 48px 20px 36px; }
+  .practice-type-heading { display: block; margin-bottom: 28px; }
+  .page-content .practice-type-heading h2 { font-size: 30px; }
+  .practice-type-heading h2 em { font-size: 48px; }
+  .page-content .practice-type-heading > p { margin-top: 20px; font-size: 14px; }
+  .type-panel-grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 0 10px; }
+  .type-panel { --type-size: 56px; flex: 0 0 90%; min-height: 360px; scroll-snap-align: start; }
+  .type-art { height: 220px; }
+  .type-art--build { font-size: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .type-reel { animation: none; } .type-art--context, .type-art--build span, .practice-type-link img { transition: none; transform: none; } }
