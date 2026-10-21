@@ -85,6 +85,7 @@
     <link rel="stylesheet" href="assets/css/hero-site-bg.css?v=2" />
     <link rel="stylesheet" href="assets/css/awwwards-polish.css?v=6" />
     <link rel="stylesheet" href="assets/css/home-refinement.css?v=6" />
+    <link rel="stylesheet" href="assets/css/working-method.css?v=1" />
     <!--
       Theme (#movie-bg z-index:99 over #main-wrap z-index:2) put ALL page content under a full-screen
       70% opacity film. Loader (z-up to 200) can block the view for 8s. This block forces correct stacking
@@ -634,15 +635,33 @@
                             <div class="practice-log__foot"><span>Computer science meets applied mathematics</span><a href="https://www.linkedin.com/in/abdelkarimdouadjia" target="_blank" rel="noreferrer">academic profile</a></div>
                         </div>
                     </section>
-                    <section class="stack-lab tool-atlas aw-chapter" id="working-set" aria-labelledby="stack-lab-title" data-aw-section="working set">
+                    <section class="stack-lab tool-atlas working-method aw-chapter" id="working-set" aria-labelledby="stack-lab-title" data-aw-section="working set">
                         <div class="tool-atlas__inner">
-                            <div class="tool-atlas__header" data-aw-reveal>
-                                <p>( tools into practice )</p>
-                                <h2 id="stack-lab-title">The working<br /><em>set.</em></h2>
-                                <p>From an input to something useful.<br />The tools change with the problem. The process connects them.</p>
+                            <div class="working-method__index"><span>How I work</span><span>03</span><span>From question to release</span></div>
+                            <div class="working-method__intro" data-aw-reveal>
+                                <p>Machine learning, retrieval and web interfaces. I connect the model, the experience and the path to release.</p>
                             </div>
+                            <h2 id="stack-lab-title" data-aw-reveal><span>Think deep.</span><span>Build useful.</span></h2>
                             <div class="tool-atlas__body">
-                                <div class="tool-atlas__scene workflow" data-tool-scene>
+                                <div class="tool-atlas__controls" aria-label="Explore my working methods" data-aw-reveal>
+                                    <button type="button" class="tool-atlas__item" data-tool-mode="0" aria-pressed="true" aria-controls="working-method-output">
+                                        <strong>Machine learning</strong><i aria-hidden="true">01</i>
+                                    </button>
+                                    <button type="button" class="tool-atlas__item" data-tool-mode="1" aria-pressed="false" aria-controls="working-method-output">
+                                        <strong>Retrieval systems</strong><i aria-hidden="true">02</i>
+                                    </button>
+                                    <button type="button" class="tool-atlas__item" data-tool-mode="2" aria-pressed="false" aria-controls="working-method-output">
+                                        <strong>Interfaces &amp; motion</strong><i aria-hidden="true">03</i>
+                                    </button>
+                                    <button type="button" class="tool-atlas__item" data-tool-mode="3" aria-pressed="false" aria-controls="working-method-output">
+                                        <strong>Build &amp; delivery</strong><i aria-hidden="true">04</i>
+                                    </button>
+                                    <div class="working-method__description" aria-live="polite" aria-atomic="true">
+                                        <p class="tool-atlas__note" data-tool-summary>Turn raw examples into a model, then check what it has learned.</p>
+                                        <p class="working-method__tools" data-tool-stack>Python / PyTorch / OpenCV / Scikit-learn</p>
+                                    </div>
+                                </div>
+                                <div class="tool-atlas__scene workflow" id="working-method-output" data-tool-scene>
                                     <div class="workflow__heading"><span data-tool-caption>01 / learning</span><span>Input &gt; output</span></div>
                                     <div class="system-volume" data-system-volume role="img" aria-label="Learning network: input features pass through connected model layers to an output">
                                         <span class="system-volume__fallback">Input / Features / Model / Output</span>
@@ -654,21 +673,6 @@
                                         <li><span>04</span><div><strong>Evaluation</strong><small>Scikit-learn / held-out data</small></div><i aria-hidden="true"></i></li>
                                     </ol>
                                     <p class="workflow__foot">Examples become features. Evidence decides what works.</p>
-                                </div>
-                                <div class="tool-atlas__controls" aria-label="Explore my working set">
-                                    <button type="button" class="tool-atlas__item" data-tool-mode="0" aria-pressed="true">
-                                        <img src="assets/img/tools/python.svg" alt="" /><span><strong>Learning</strong><small>Python / PyTorch / OpenCV / Scikit-learn</small></span><i aria-hidden="true">01</i>
-                                    </button>
-                                    <button type="button" class="tool-atlas__item" data-tool-mode="1" aria-pressed="false">
-                                        <img src="assets/img/tools/langchain.svg" alt="" /><span><strong>Retrieval</strong><small>LangChain / ChromaDB / Hugging Face</small></span><i aria-hidden="true">02</i>
-                                    </button>
-                                    <button type="button" class="tool-atlas__item" data-tool-mode="2" aria-pressed="false">
-                                        <img src="assets/img/tools/javascript.svg" alt="" /><span><strong>Interaction</strong><small>JavaScript / React / GSAP / Three.js</small></span><i aria-hidden="true">03</i>
-                                    </button>
-                                    <button type="button" class="tool-atlas__item" data-tool-mode="3" aria-pressed="false">
-                                        <img src="assets/img/tools/docker.svg" alt="" /><span><strong>Delivery</strong><small>Docker / Git / SQL / Linux</small></span><i aria-hidden="true">04</i>
-                                    </button>
-                                    <p class="tool-atlas__note" data-tool-summary>Turn raw examples into a model, then check what it has learned.</p>
                                 </div>
                             </div>
                         </div>
@@ -798,7 +802,7 @@
     <script src="assets/js/hero-site-bg-glitch.js?v=1" defer></script>
     <script src="assets/js/skills-section.js?v=12" defer></script>
     <script type="module" src="assets/js/awwwards-polish.js?v=6"></script>
-    <script type="module" src="assets/js/tool-atlas.js?v=3"></script>
+    <script type="module" src="assets/js/tool-atlas.js?v=4"></script>
     <script type="module" src="assets/js/home-studies.js?v=2"></script>
     <script src="assets/js/ascii-portrait.js?v=2" defer></script>
     <script src="assets/js/home-navigation.js" defer></script>
