@@ -326,6 +326,7 @@ const gl = (() => {
    -------------------------------------------------------------------------- */
 const sections = $$("main > section[data-theme]");
 let activeTheme = "hero";
+let activeSection = "top";
 function applyTheme(name, dur = 1.1) {
   const t = THEMES[name];
   if (!t) return;
@@ -352,9 +353,9 @@ function checkSection() {
     const box = s.parentElement.classList.contains("pin-spacer") ? s.parentElement : s;
     const r = box.getBoundingClientRect();
     if (r.top <= mid && r.bottom > mid) {
-      if (s.dataset.theme !== activeTheme) {
-        activeTheme = s.dataset.theme;
-        applyTheme(activeTheme);
+      if (s.id !== activeSection) {
+        activeSection = s.id;
+        if (s.dataset.theme !== activeTheme) { activeTheme = s.dataset.theme; applyTheme(activeTheme); }
         const [num, name] = s.dataset.channel.split("|");
         $("[data-channel-num]").textContent = num;
         $("[data-channel-name]").textContent = name;
@@ -413,9 +414,9 @@ const bit = (() => {
   const seen = new Set();
   const LINES = {
     hero: "hey, I'm Bit 👾 the resident model. scroll and I'll give you the tour.",
-    tv: "showtime. scroll, use ← → or hit CH ▲▼ to flip channels.",
+    tv: "now playing: selected works. scroll or use ← → to switch.",
     loop: "this is the loop. every project goes round it at least twice.",
-    skills: "psst… you can grab those tools and throw them.",
+    skills: "psst… grab those tools and throw them.",
     lore: "lore drop. every main character has an origin story.",
     contact: "go on, say hi. he actually answers."
   };
@@ -431,6 +432,7 @@ const bit = (() => {
   ];
 
   function say(msg, hold = 4800) {
+    if (window.innerWidth < 720) hold = Math.min(hold, 2600);
     clearTimeout(hideTimer);
     typeTween && typeTween.kill();
     wrap.classList.add("is-talking");
@@ -561,160 +563,98 @@ if (gl) {
 gsap.to(".hero__title", { yPercent: -18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
 /* --------------------------------------------------------------------------
-   02 Adcker TV: about + selected work as channels
+   02 Selected works: a pinned full-screen reel
    -------------------------------------------------------------------------- */
 const projects = Object.fromEntries((window.PORTFOLIO_PROJECTS || []).map((p) => [p.repo, p]));
-const EPISODES = [
-  { pilot: true, guide: "Pilot: meet the host", genre: "About" },
-  { repo: "Sign-language-detector-python", img: "sign-language-detector", genre: "Computer vision", log: "A webcam, a hand and a model that reads signs in real time. Landmarks in, letters out." },
-  { repo: "handwritten-digit-svm", img: "handwritten-digit-svm", genre: "Classic ML", log: "Ten digits, thousands of scribbles and one support vector machine drawing the boundaries." },
-  { repo: "Heart-Disease-Prediction-with-Decision-Trees", img: "heart-disease-decision-tree", genre: "Health · interpretable ML", log: "Clinical risk prediction with decision trees, where every split can explain itself." },
-  { repo: "H2O_ai-Titanic_Dataset-AutoML", img: "h2o-automl-titanic", genre: "AutoML", log: "Dozens of models race on the Titanic dataset. AutoML picks a winner; I check its work." },
-  { repo: "simple_shell", img: "simple-shell", genre: "Systems · C", log: "A Unix shell written from scratch in C: parsing, forking and PATH lookups." },
-  { repo: "Grilli-restaurant-website", img: "grilli-restaurant", genre: "Web", log: "A responsive restaurant site in HTML, CSS and JavaScript, built for layout, polish and motion." },
-  { end: true, guide: "Up next: the full archive", genre: "Finale" }
-];
+const WORKS = [
+  { repo: "Sign-language-detector-python", img: "sign-language-detector", type: "Computer vision" },
+  { repo: "handwritten-digit-svm", img: "handwritten-digit-svm", type: "Classic ML" },
+  { repo: "Heart-Disease-Prediction-with-Decision-Trees", img: "heart-disease-decision-tree", type: "Interpretable ML" },
+  { repo: "H2O_ai-Titanic_Dataset-AutoML", img: "h2o-automl-titanic", type: "AutoML" },
+  { repo: "simple_shell", img: "simple-shell", type: "Systems / C" },
+  { repo: "Grilli-restaurant-website", img: "grilli-restaurant", type: "Web" }
+].map((w) => ({ ...w, ...(projects[w.repo] || {}) }));
 
-const tvChannels = $("[data-tv-channels]");
-const guideList = $("[data-guide]");
-EPISODES.forEach((ep, i) => {
-  const ch = document.createElement("div");
-  const num = String(i).padStart(2, "0");
-  if (ep.pilot) {
-    ch.className = "ch ch--pilot";
-    ch.innerHTML = `
-      <div class="ch__pilot">
-        <figure><img src="assets/home/eps/portrait.webp" alt="Abdelkarim Douadjia" loading="lazy" /></figure>
-        <div>
-          <span class="ch__ep">S01 · E00 · PILOT</span>
-          <h3>Meet the host.</h3>
-          <p class="ch__type" data-type="CS student, ML engineer and chronic 'but why does it work?' asker. I build models, then the software that lets people actually use them."></p>
-          <p>From Algeria to Paris-Saclay. Currently researching retrieval-augmented assistants.</p>
-        </div>
-      </div>`;
-  } else if (ep.end) {
-    ch.className = "ch ch--end";
-    ch.innerHTML = `
-      <div class="ch__endcard">
-        <p>NO SIGNAL… JUST KIDDING</p>
-        <strong>16 episodes<br />in the archive</strong>
-        <div class="ch__links"><a href="projects.html">Browse all projects ↗</a></div>
-      </div>`;
-  } else {
-    const p = projects[ep.repo] || {};
-    ep.title = p.title || ep.repo;
-    ch.className = "ch";
-    ch.innerHTML = `
-      <img class="ch__img" src="assets/home/eps/${ep.img}.webp" alt="${p.title || ""}" loading="lazy" />
-      <div class="ch__tint"></div><div class="ch__shade"></div>
-      <div class="ch__info">
-        <span class="ch__ep">S01 · E${num} · ${ep.genre.toUpperCase()}</span>
-        <h3 class="ch__title">${ep.title}</h3>
-        <p class="ch__log">${ep.log}</p>
-        <div class="ch__tags">${(p.tags || []).map((t) => `<span>${t}</span>`).join("")}</div>
-        <div class="ch__links">
-          <a href="project-detail.html?repo=${encodeURIComponent(ep.repo)}">Episode details</a>
-          <a href="${p.github || "#"}" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>`;
-  }
-  tvChannels.appendChild(ch);
-
-  const li = document.createElement("li");
-  li.innerHTML = `<button type="button"><b>${num}</b><span>${ep.guide || ep.title}<small>${ep.genre}</small></span></button>`;
-  li.querySelector("button").addEventListener("click", () => tv.goTo(i));
-  guideList.appendChild(li);
-});
-
-const tv = (() => {
-  const screen = $(".tv__screen");
-  const chEls = $$(".ch", tvChannels);
-  const guideEls = $$("li", guideList);
-  const osd = $("[data-osd]");
-  const knob = $("[data-knob]");
-  const staticCanvas = $(".tv__static");
-  const ctx = staticCanvas.getContext("2d");
-  const img = ctx.createImageData(staticCanvas.width, staticCanvas.height);
-  const N = EPISODES.length;
-  let current = -1;
-  let staticTween;
-  let typed = false;
-
-  function drawStatic() {
-    const d = img.data;
-    for (let i = 0; i < d.length; i += 4) {
-      const v = Math.random() * 255;
-      d[i] = d[i + 1] = d[i + 2] = v;
-      d[i + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-  }
-
-  function typePilot() {
-    if (typed) return;
-    typed = true;
-    const el = $("[data-type]", tvChannels);
-    const full = el.dataset.type;
-    const o = { n: 0 };
-    gsap.to(o, { n: full.length, duration: reduced ? 0 : 2.6, ease: "none", onUpdate: () => { el.textContent = full.slice(0, Math.round(o.n)); } });
-  }
+const reel = (() => {
+  const wrap = $("[data-slides]");
+  const ticks = $("[data-wticks]");
+  const N = WORKS.length;
+  $("[data-wtotal]").textContent = String(N).padStart(2, "0");
+  const slides = WORKS.map((w, i) => {
+    const el = document.createElement("figure");
+    el.className = "slide";
+    el.innerHTML = `<img src="assets/home/eps/${w.img}.webp" alt="${w.title || w.repo}" ${i ? 'loading="lazy"' : ""} />`;
+    wrap.appendChild(el);
+    const t = document.createElement("button");
+    t.type = "button";
+    t.setAttribute("aria-label", `Show ${w.title}`);
+    t.innerHTML = `<span>${String(i + 1).padStart(2, "0")}</span><i></i>`;
+    t.addEventListener("click", () => goTo(i));
+    ticks.appendChild(t);
+    return el;
+  });
+  const tickEls = $$("button", ticks);
+  const titleEl = $("[data-wtitle]");
+  let cur = -1;
 
   function set(i) {
-    if (i === current) return;
-    const prev = current;
-    current = i;
-    chEls.forEach((c, k) => c.classList.toggle("is-on", k === i));
-    guideEls.forEach((g, k) => g.classList.toggle("is-on", k === i));
-    osd.textContent = `CH ${String(i).padStart(2, "0")}`;
-    gsap.to(knob, { rotate: (i / (N - 1)) * 300 - 150, duration: 0.5, ease: "back.out(2)" });
-    if (prev === -1 || reduced) return;
-    // static burst + jolt
-    staticTween && staticTween.kill();
-    screen.classList.remove("is-switching");
-    void screen.offsetWidth;
-    screen.classList.add("is-switching");
-    const o = { t: 0 };
-    staticTween = gsap.timeline()
-      .set(staticCanvas, { opacity: 0.95 })
-      .to(o, { t: 1, duration: 0.32, ease: "none", onUpdate: drawStatic })
-      .to(staticCanvas, { opacity: 0, duration: 0.18 });
-    gsap.fromTo(osd, { opacity: 1 }, { opacity: 0.35, duration: 1.4, delay: 1.2 });
+    if (i === cur) return;
+    const dir = i > cur ? 1 : -1;
+    const prev = slides[cur];
+    cur = i;
+    const w = WORKS[i];
+    const next = slides[i];
+    slides.forEach((s, k) => { s.style.zIndex = k === i ? 2 : (s === prev ? 1 : 0); });
+    gsap.killTweensOf([next, next.firstChild]);
+    if (prev && !reduced) {
+      gsap.fromTo(next, { clipPath: dir > 0 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" });
+      gsap.fromTo(next.firstChild, { scale: 1.35 }, { scale: 1.05, duration: 1.6, ease: "expo.out" });
+      gsap.to(prev.firstChild, { scale: 0.92, duration: 1.1, ease: "expo.inOut" });
+    } else {
+      gsap.set(next, { clipPath: "inset(0% 0% 0% 0%)" });
+    }
+    $("[data-wcur]").textContent = String(i + 1).padStart(2, "0");
+    titleEl.href = `project-detail.html?repo=${encodeURIComponent(w.repo)}`;
+    gsap.to(titleEl, { duration: 0.8, scrambleText: { text: w.title || w.repo, chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ_/", speed: 0.6 } });
+    $("[data-wtype]").textContent = w.type;
+    $("[data-wstack]").textContent = (w.tags || []).slice(1).join(" / ") || "—";
+    $("[data-wgit]").href = w.github || "#";
+    tickEls.forEach((t, k) => t.classList.toggle("is-on", k === i));
   }
 
   const st = ScrollTrigger.create({
-    trigger: ".tv-section",
+    trigger: ".works",
     start: "top top",
-    end: () => "+=" + window.innerHeight * 0.7 * (N - 1),
+    end: () => "+=" + window.innerHeight * 0.85 * (N - 1),
     pin: true,
     anticipatePin: 1,
-    onUpdate: (self) => set(Math.min(N - 1, Math.round(self.progress * (N - 1)))),
-    onEnter: typePilot,
-    onEnterBack: typePilot
+    onUpdate: (self) => {
+      set(Math.min(N - 1, Math.round(self.progress * (N - 1))));
+      tickEls.forEach((t, k) => {
+        const local = gsap.utils.clamp(0, 1, self.progress * (N - 1) - k + 0.5);
+        t.style.setProperty("--p", local);
+      });
+    }
   });
-
   function goTo(i) {
     i = Math.max(0, Math.min(N - 1, i));
-    const y = st.start + (st.end - st.start) * (i / (N - 1)) + 2;
-    lenis.scrollTo(y, { duration: 1.1 });
+    lenis.scrollTo(st.start + (st.end - st.start) * (i / (N - 1)) + 2, { duration: 1.2 });
   }
-
-  $("[data-tv-prev]").addEventListener("click", () => goTo(current - 1));
-  $("[data-tv-next]").addEventListener("click", () => goTo(current + 1));
   window.addEventListener("keydown", (e) => {
-    if (activeTheme !== "tv" || e.target.closest("input, textarea")) return;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); goTo(current + 1); }
-    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); goTo(current - 1); }
+    if (activeSection !== "work") return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); goTo(cur + 1); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); goTo(cur - 1); }
   });
-
+  // subtle parallax of the current image with the pointer
+  if (finePointer) {
+    $(".works__pin").addEventListener("pointermove", (e) => {
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      gsap.to(wrap, { x: -x * 24, y: -y * 18, duration: 1, ease: "power3" });
+    });
+  }
   set(0);
   return { goTo };
 })();
-
-gsap.from(".tv", {
-  scale: 0.82, rotateX: 18, y: 80, opacity: 0, ease: "power3.out",
-  scrollTrigger: { trigger: ".tv-section", start: "top 85%", end: "top 15%", scrub: 1 }
-});
-gsap.from(".guide", { x: 60, opacity: 0, scrollTrigger: { trigger: ".tv-section", start: "top 70%", end: "top 20%", scrub: 1 } });
 
 /* --------------------------------------------------------------------------
    Reveal helpers for section titles
@@ -762,8 +702,21 @@ $$(".card").forEach((card) => {
 /* --------------------------------------------------------------------------
    04 Toolbox: physics pit
    -------------------------------------------------------------------------- */
-revealTitle(".skills__title .split", ".skills");
-gsap.from(".cat", { y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".skills__grid", start: "top 75%" } });
+revealTitle(".wwd__title .split", ".wwd");
+gsap.from(".wcard", { x: 120, opacity: 0, duration: 1.2, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".wwd__track", start: "top 80%" } });
+(() => {
+  const track = $("[data-wwd]");
+  const step = () => (track.querySelector(".wcard")?.offsetWidth || 300) + 16;
+  $("[data-wwd-next]").addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  $("[data-wwd-prev]").addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  // drag to scroll with a mouse
+  let down = false, sx = 0, sl = 0, moved = false;
+  track.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.classList.add("is-drag"); });
+  window.addEventListener("pointermove", (e) => { if (!down) return; const d = e.clientX - sx; if (Math.abs(d) > 4) moved = true; track.scrollLeft = sl - d; });
+  window.addEventListener("pointerup", () => { down = false; track.classList.remove("is-drag"); });
+  track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+})();
+revealTitle(".stack__title .split", ".stack");
 
 const TOOLS = {
   ml: ["Python*", "PyTorch*", "OpenCV", "scikit-learn", "Pandas", "NumPy", "H2O AutoML", "Computer vision*"],
@@ -892,11 +845,12 @@ function initPit() {
 let pit;
 const startPit = () => {
   pit = initPit();
-  $$(".cat").forEach((c) => {
-    const on = () => { $$(".cat").forEach((o) => o.classList.toggle("is-active", o === c)); pit.light(c.dataset.cat); };
-    const off = () => { c.classList.remove("is-active"); pit.light(null); };
+  $$("[data-legend]").forEach((c) => {
+    const on = () => pit.light(c.dataset.legend);
+    const off = () => pit.light(null);
     c.addEventListener("pointerenter", on);
     c.addEventListener("focus", on);
+    c.addEventListener("click", on);
     c.addEventListener("pointerleave", off);
     c.addEventListener("blur", off);
   });
@@ -928,9 +882,55 @@ if (finePointer) {
    06 Contact
    -------------------------------------------------------------------------- */
 revealTitle(".contact__title .split", ".contact");
-gsap.from(".mail", { scale: 0.7, opacity: 0, duration: 1.2, ease: "elastic.out(1, 0.6)", scrollTrigger: { trigger: ".mail", start: "top 90%" } });
-gsap.from(".socials li", { y: 60, opacity: 0, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".socials", start: "top 92%" } });
+gsap.from(".reach > *", { y: 50, opacity: 0, duration: 1.1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: ".reach", start: "top 88%" } });
+gsap.from(".foot__col li", { y: 30, opacity: 0, duration: 0.9, stagger: 0.05, ease: "expo.out", scrollTrigger: { trigger: ".foot", start: "top 90%" } });
 gsap.from(".foot__giant", { yPercent: 60, ease: "none", scrollTrigger: { trigger: ".foot", start: "top bottom", end: "bottom bottom", scrub: true } });
+
+// footer rows: handles scramble on hover
+$$(".foot__col a").forEach((a) => {
+  const sm = a.querySelector("[data-scramble]");
+  if (!sm) return;
+  const txt = sm.textContent;
+  a.addEventListener("pointerenter", () => gsap.to(sm, { duration: 0.6, scrambleText: { text: txt, chars: "01/_-<>*", speed: 0.8 } }));
+});
+
+// dot field before the footer: a slow wave that parts around the cursor
+(() => {
+  const c = $("[data-dots]");
+  const ctx = c.getContext("2d");
+  let W = 0, H = 0, dpr = 1, on = false;
+  const gap = 11, m = { x: -999, y: -999 };
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  addEventListener("resize", size);
+  c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; });
+  c.addEventListener("pointerleave", () => { m.x = m.y = -999; });
+  ScrollTrigger.create({ trigger: c, start: "top bottom", end: "bottom top", onToggle: (self) => { on = self.isActive; } });
+  const ink = () => getComputedStyle(root).getPropertyValue("--ink").trim() || "#ececec";
+  gsap.ticker.add((t) => {
+    if (!on) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = ink();
+    for (let x = gap / 2; x < W; x += gap) {
+      for (let y = gap / 2; y < H; y += gap) {
+        const wave = Math.sin(x * 0.012 + t * 0.9) * Math.cos(y * 0.03 - t * 0.6);
+        const dx = x - m.x, dy = y - m.y, d = Math.hypot(dx, dy);
+        const push = d < 90 ? (90 - d) / 90 : 0;
+        const px = x + (dx / (d || 1)) * push * 14;
+        const py = y + (dy / (d || 1)) * push * 14 + wave * 3;
+        const r = 0.6 + (wave + 1) * 0.55 + push * 1.6;
+        ctx.globalAlpha = 0.25 + (wave + 1) * 0.3 + push * 0.4;
+        ctx.fillRect(px - r / 2, py - r / 2, r, r);
+      }
+    }
+    ctx.globalAlpha = 1;
+  });
+})();
 
 const toast = $(".toast");
 function showToast(msg) {

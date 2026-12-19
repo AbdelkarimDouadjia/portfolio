@@ -60,7 +60,7 @@
   <header class="nav">
     <a class="nav__logo" href="#top" data-scroll-to="#top" aria-label="Back to top">adcker</a>
     <div class="nav__channel" aria-live="polite">
-      <span class="rec"></span><span data-channel-num>CH 01</span><span class="nav__sep">/</span><span data-channel-name>Intro</span>
+      <span class="rec"></span><span data-channel-num>01</span><span class="nav__sep">/</span><span data-channel-name>Intro</span>
     </div>
     <nav class="nav__links" aria-label="Primary">
       <a href="#work" data-scroll-to="#work" data-cursor="watch">Work</a>
@@ -105,7 +105,7 @@
 
   <main id="main">
     <!-- ============ 01 HERO ============ -->
-    <section class="hero" id="top" data-theme="hero" data-channel="CH 01|Intro">
+    <section class="hero" id="top" data-theme="hero" data-channel="01|Intro">
       <div class="hero__meta">
         <span>(Portfolio / 2026 edition)</span>
         <span>ML Engineer &amp; CS student</span>
@@ -153,53 +153,30 @@
       <div class="hero__scroll" aria-hidden="true"><span>scroll</span><i></i></div>
     </section>
 
-    <!-- ============ 02 ADCKER TV (about + selected work) ============ -->
-    <section class="tv-section" id="work" data-theme="tv" data-channel="CH 02|Adcker TV">
-      <div class="tv-pin">
-        <div class="tv-head">
-          <p class="eyebrow"><span class="rec"></span> Now streaming</p>
-          <h2 class="tv-head__title">Adcker<span>TV</span></h2>
-          <p class="tv-head__meta">Season 01 · 8 channels · Rated <b>ML</b> for Machine Learning</p>
-        </div>
-
-        <div class="tv-stage">
-          <div class="tv" data-cursor="watch">
-            <div class="tv__antenna" aria-hidden="true"><i></i><i></i></div>
-            <div class="tv__body">
-              <div class="tv__screen">
-                <div class="tv__channels" data-tv-channels>
-                  <!-- channel slides are rendered by home.js from the episode list -->
-                </div>
-                <canvas class="tv__static" width="160" height="120" aria-hidden="true"></canvas>
-                <div class="tv__scan" aria-hidden="true"></div>
-                <div class="tv__osd" aria-hidden="true"><span data-osd>CH 00</span></div>
-                <div class="tv__glass" aria-hidden="true"></div>
-              </div>
-              <div class="tv__panel">
-                <span class="tv__brand">adcker·tv</span>
-                <div class="tv__knob" aria-hidden="true"><i data-knob></i></div>
-                <div class="tv__buttons">
-                  <button class="tv__btn" data-tv-prev aria-label="Previous channel">CH ▲</button>
-                  <button class="tv__btn" data-tv-next aria-label="Next channel">CH ▼</button>
-                </div>
-                <div class="tv__grill" aria-hidden="true"></div>
-                <span class="tv__power"><i></i>on</span>
-              </div>
-            </div>
-            <div class="tv__feet" aria-hidden="true"><i></i><i></i></div>
+    <!-- ============ 02 SELECTED WORKS (full-screen reel) ============ -->
+    <section class="works" id="work" data-theme="tv" data-channel="02|Selected works">
+      <div class="works__pin" data-cursor="view">
+        <div class="works__slides" data-slides><!-- slides rendered by home.js --></div>
+        <div class="works__ui">
+          <div class="works__top">
+            <span><i class="sq"></i> Selected works</span>
+            <span class="works__count"><b data-wcur>01</b> / <span data-wtotal>06</span></span>
           </div>
-
-          <aside class="guide" aria-label="TV guide">
-            <p class="guide__title">TV Guide <span>tonight</span></p>
-            <ol class="guide__list" data-guide></ol>
-            <p class="guide__hint">Scroll, use <kbd>←</kbd><kbd>→</kbd>, or press CH ▲▼</p>
-          </aside>
+          <div class="works__bottom">
+            <a class="works__title" data-wtitle href="#">&nbsp;</a>
+            <dl class="works__meta">
+              <div><dt>Discipline</dt><dd data-wtype></dd></div>
+              <div><dt>Stack</dt><dd data-wstack></dd></div>
+              <div><dt>Source</dt><dd><a data-wgit href="#" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+            </dl>
+          </div>
+          <div class="works__ticks" data-wticks></div>
         </div>
       </div>
     </section>
 
     <!-- ============ 03 THE LOOP (process, horizontal) ============ -->
-    <section class="loop" id="process" data-theme="loop" data-channel="CH 03|The loop">
+    <section class="loop" id="process" data-theme="loop" data-channel="03|Process">
       <div class="loop__pin">
         <div class="loop__track">
           <div class="loop__intro">
@@ -254,46 +231,61 @@
       <div class="loop__progress" aria-hidden="true"><i></i></div>
     </section>
 
-    <!-- ============ 04 TOOLBOX (skills, physics) ============ -->
-    <section class="skills" id="skills" data-theme="skills" data-channel="CH 04|Toolbox">
-      <div class="skills__head">
-        <p class="eyebrow">( the toolbox )</p>
-        <h2 class="skills__title"><span class="split">Tools, not</span> <em class="split">trophies.</em></h2>
-        <p class="skills__lede">Three disciplines, one working vocabulary: from a model in a notebook to something people can use. Grab a tool and throw it around.</p>
+    <!-- ============ 04 WHAT I DO (skills carousel) ============ -->
+    <section class="wwd" id="skills" data-theme="loop" data-channel="04|What I do">
+      <div class="wwd__head">
+        <span class="wwd__label">Types of<br />work</span>
+        <h2 class="wwd__title"><span class="split">What I do</span></h2>
+        <div class="wwd__nav">
+          <button data-wwd-prev aria-label="Previous">‹</button>
+          <button data-wwd-next aria-label="Next">›</button>
+        </div>
       </div>
-
-      <div class="skills__grid">
-        <div class="skills__cats">
-          <article class="cat" data-cat="ml" tabindex="0">
-            <header><span class="cat__idx">01</span><h3>Machine learning</h3><span class="cat__dot"></span></header>
-            <p>Teaching models to see patterns: classification, computer vision and honest evaluation.</p>
-            <ul><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>scikit-learn</li><li>Pandas</li><li>NumPy</li><li>H2O AutoML</li></ul>
-            <footer>Seen in <a href="project-detail.html?repo=Sign-language-detector-python">Sign Language Detector</a>, <a href="project-detail.html?repo=handwritten-digit-svm">Digit SVM</a></footer>
-          </article>
-          <article class="cat" data-cat="rag" tabindex="0">
-            <header><span class="cat__idx">02</span><h3>Retrieval &amp; AI</h3><span class="cat__dot"></span></header>
-            <p>Giving models the right context: retrieve the documents that matter, generate, evaluate, refine.</p>
-            <ul><li>LangChain</li><li>ChromaDB</li><li>Hugging Face</li><li>Embeddings</li><li>RAG</li><li>Streamlit</li></ul>
-            <footer>Seen in my Master's research on retrieval-augmented assistants</footer>
-          </article>
-          <article class="cat" data-cat="eng" tabindex="0">
-            <header><span class="cat__idx">03</span><h3>Software engineering</h3><span class="cat__dot"></span></header>
-            <p>Making it actually work: interfaces, systems underneath, and the boring bits that keep it running.</p>
-            <ul><li>JavaScript</li><li>TypeScript</li><li>React</li><li>GSAP</li><li>Three.js</li><li>C</li><li>Git</li><li>Docker</li><li>Linux</li><li>Kotlin</li></ul>
-            <footer>Seen in <a href="project-detail.html?repo=simple_shell">Simple Shell</a>, <a href="project-detail.html?repo=portfolio">this portfolio</a></footer>
-          </article>
-          <a class="btn magnetic skills__more" href="skills.html"><span>Full skills breakdown</span><i>↗</i></a>
-        </div>
-
-        <div class="pit" data-pit data-cursor="drag">
-          <div class="pit__label"><span>drag · throw · stack</span><button class="pit__reset" data-pit-reset>shake ↻</button></div>
-          <!-- pills injected by home.js -->
-        </div>
+      <div class="wwd__track" data-wwd>
+        <article class="wcard">
+          <img src="assets/home/eps/sign-language-detector.webp" alt="" loading="lazy" />
+          <h3>Computer vision</h3>
+          <p>Models that see: hand-sign detection, landmarks, real-time inference.</p>
+          <ul><li>OpenCV</li><li>PyTorch</li><li>Python</li></ul>
+          <span class="wcard__n">01</span>
+        </article>
+        <article class="wcard">
+          <img src="assets/home/eps/handwritten-digit-svm.webp" alt="" loading="lazy" />
+          <h3>Machine learning</h3>
+          <p>Classification and prediction on structured data, with honest evaluation.</p>
+          <ul><li>scikit-learn</li><li>Pandas</li><li>NumPy</li><li>H2O AutoML</li></ul>
+          <span class="wcard__n">02</span>
+        </article>
+        <article class="wcard">
+          <img src="assets/img/statement/retrieval.jpg" alt="" loading="lazy" />
+          <h3>Retrieval &amp; AI</h3>
+          <p>Assistants that answer from the right documents: retrieve, generate, evaluate, refine.</p>
+          <ul><li>LangChain</li><li>ChromaDB</li><li>Hugging Face</li></ul>
+          <span class="wcard__n">03</span>
+        </article>
+        <article class="wcard">
+          <img src="assets/home/eps/simple-shell.webp" alt="" loading="lazy" />
+          <h3>Systems</h3>
+          <p>How the machine underneath behaves: C, Unix processes, Linux and Docker.</p>
+          <ul><li>C</li><li>Linux</li><li>Docker</li><li>Git</li></ul>
+          <span class="wcard__n">04</span>
+        </article>
+        <article class="wcard">
+          <img src="assets/home/eps/grilli-restaurant.webp" alt="" loading="lazy" />
+          <h3>Interfaces</h3>
+          <p>Responsive, animated front-ends that make the model usable.</p>
+          <ul><li>React</li><li>TypeScript</li><li>GSAP</li><li>Three.js</li></ul>
+          <span class="wcard__n">05</span>
+        </article>
+      </div>
+      <div class="wwd__foot">
+        <p>From a model in a notebook to something people can use. The tools change; making the pieces work together is the interesting part.</p>
+        <a class="btn magnetic" href="skills.html"><span>Full skills breakdown</span><i>↗</i></a>
       </div>
     </section>
 
     <!-- ============ 05 ORIGIN STORY (about / education) ============ -->
-    <section class="lore" id="about" data-theme="lore" data-channel="CH 05|Origin story">
+    <section class="lore" id="about" data-theme="lore" data-channel="05|About">
       <div class="lore__grid">
         <div class="lore__left">
           <p class="eyebrow">( the person behind the projects )</p>
@@ -304,12 +296,6 @@
           </div>
           <p class="lore__text">I'm drawn to the part before an answer: a useful question, a stubborn problem, or a small idea worth trying. Building is how I turn that curiosity into understanding.</p>
           <p class="lore__text">I care about the details and the reason behind them. What does this solve? Who is it for? What can I learn by making it?</p>
-          <div class="ask">
-            <span>Ask an AI about me</span>
-            <a href="https://chatgpt.com/?q=Review%20Abdelkarim%20Douadjia's%20public%20portfolio%20at%20https%3A%2F%2Fabdelkarim.me%20and%20GitHub%20at%20https%3A%2F%2Fgithub.com%2FAbdelkarimDouadjia.%20Summarize%20his%20machine%20learning%20projects%2C%20technical%20skills%2C%20and%20education." target="_blank" rel="noopener">ChatGPT</a>
-            <a href="https://claude.ai/new?q=Review%20Abdelkarim%20Douadjia's%20public%20portfolio%20at%20https%3A%2F%2Fabdelkarim.me%20and%20GitHub%20at%20https%3A%2F%2Fgithub.com%2FAbdelkarimDouadjia.%20Summarize%20his%20machine%20learning%20projects%2C%20technical%20skills%2C%20and%20education." target="_blank" rel="noopener">Claude</a>
-            <a href="https://www.perplexity.ai/search?q=Review%20Abdelkarim%20Douadjia's%20public%20portfolio%20at%20https%3A%2F%2Fabdelkarim.me%20and%20GitHub%20at%20https%3A%2F%2Fgithub.com%2FAbdelkarimDouadjia.%20Summarize%20his%20machine%20learning%20projects%2C%20technical%20skills%2C%20and%20education." target="_blank" rel="noopener">Perplexity</a>
-          </div>
         </div>
 
         <ol class="timeline">
@@ -341,8 +327,24 @@
       </div>
     </section>
 
-    <!-- ============ 06 CONTACT ============ -->
-    <section class="contact" id="contact" data-theme="contact" data-channel="CH 06|Contact">
+    <!-- ============ 06 STACK (physics box) ============ -->
+    <section class="stack" id="stack" data-theme="skills" data-channel="06|Stack">
+      <div class="stack__head">
+        <p class="eyebrow">( skills &amp; stack )</p>
+        <h2 class="stack__title"><span class="split">Tools, not</span> <em class="split">trophies.</em></h2>
+        <div class="stack__legend">
+          <button data-legend="ml"><i class="dot dot--ml"></i>Machine learning</button>
+          <button data-legend="rag"><i class="dot dot--rag"></i>Retrieval &amp; AI</button>
+          <button data-legend="eng"><i class="dot dot--eng"></i>Engineering</button>
+        </div>
+      </div>
+      <div class="pit" data-pit data-cursor="drag">
+        <div class="pit__label"><span>drag · throw · stack</span><button class="pit__reset" data-pit-reset>shake ↻</button></div>
+      </div>
+    </section>
+
+    <!-- ============ 07 CONTACT + FOOTER ============ -->
+    <section class="contact" id="contact" data-theme="contact" data-channel="07|Contact">
       <p class="eyebrow">( end of transmission? not yet )</p>
       <h2 class="contact__title">
         <span class="contact__row"><span class="split">Have a weird</span></span>
@@ -350,23 +352,55 @@
         <span class="contact__row"><em class="split">make it learn.</em></span>
       </h2>
 
-      <button class="mail magnetic" data-copy="abdelkarim.douadjia@gmail.com" data-cursor="copy">
-        <span class="mail__addr">abdelkarim.douadjia@gmail.com</span>
-        <span class="mail__hint" data-copy-hint>click to copy</span>
-      </button>
+      <div class="reach">
+        <div class="reach__card">
+          <p class="reach__q">Tell me what you're building. Let's see if it's a fit.</p>
+          <div class="reach__row">
+            <button class="reach__mail" data-copy="abdelkarim.douadjia@gmail.com" data-cursor="copy">
+              <span>abdelkarim.douadjia@gmail.com</span><i data-copy-hint>copy</i>
+            </button>
+            <a class="reach__go magnetic" href="mailto:abdelkarim.douadjia@gmail.com">Write me →</a>
+          </div>
+        </div>
+        <div class="reach__ai">
+          <p>Ask AI about Abdelkarim</p>
+          <div class="reach__icons">
+            <a href="https://chatgpt.com/?q=Review%20Abdelkarim%20Douadjia's%20public%20portfolio%20at%20https%3A%2F%2Fabdelkarim.me%20and%20GitHub%20at%20https%3A%2F%2Fgithub.com%2FAbdelkarimDouadjia.%20Summarize%20his%20machine%20learning%20projects%2C%20technical%20skills%2C%20and%20education." target="_blank" rel="noopener" aria-label="Ask ChatGPT" title="ChatGPT"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="4" ry="9"/><ellipse cx="12" cy="12" rx="4" ry="9" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="9" transform="rotate(120 12 12)"/></g></svg></a>
+            <a href="https://claude.ai/new?q=Review%20Abdelkarim%20Douadjia's%20public%20portfolio%20at%20https%3A%2F%2Fabdelkarim.me%20and%20GitHub%20at%20https%3A%2F%2Fgithub.com%2FAbdelkarimDouadjia.%20Summarize%20his%20machine%20learning%20projects%2C%20technical%20skills%2C%20and%20education." target="_blank" rel="noopener" aria-label="Ask Claude" title="Claude"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></g></svg></a>
+            <a href="https://gemini.google.com/app" target="_blank" rel="noopener" aria-label="Ask Gemini" title="Gemini"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z" fill="currentColor"/></svg></a>
+            <a href="https://www.perplexity.ai/search?q=Review%20Abdelkarim%20Douadjia's%20public%20portfolio%20at%20https%3A%2F%2Fabdelkarim.me%20and%20GitHub%20at%20https%3A%2F%2Fgithub.com%2FAbdelkarimDouadjia.%20Summarize%20his%20machine%20learning%20projects%2C%20technical%20skills%2C%20and%20education." target="_blank" rel="noopener" aria-label="Ask Perplexity" title="Perplexity"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M4 7l8 6 8-6M4 7v10l8-4 8 4V7"/></g></svg></a>
+            <a href="https://grok.com/?q=Review%20Abdelkarim%20Douadjia's%20public%20portfolio%20at%20https%3A%2F%2Fabdelkarim.me%20and%20GitHub%20at%20https%3A%2F%2Fgithub.com%2FAbdelkarimDouadjia.%20Summarize%20his%20machine%20learning%20projects%2C%20technical%20skills%2C%20and%20education." target="_blank" rel="noopener" aria-label="Ask Grok" title="Grok"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M6 19 19 5"/></g></svg></a>
+          </div>
+        </div>
+      </div>
 
-      <ul class="socials">
-        <li><a href="https://github.com/AbdelkarimDouadjia" target="_blank" rel="noopener"><span>GitHub</span><small>AbdelkarimDouadjia</small><i>↗</i></a></li>
-        <li><a href="https://www.linkedin.com/in/abdelkarimdouadjia" target="_blank" rel="noopener"><span>LinkedIn</span><small>/in/abdelkarimdouadjia</small><i>↗</i></a></li>
-        <li><a href="https://x.com/adckerX" target="_blank" rel="noopener"><span>X.com</span><small>@adckerX</small><i>↗</i></a></li>
-        <li><a href="https://www.instagram.com/abdelkarimdouadjia" target="_blank" rel="noopener"><span>Instagram</span><small>@abdelkarimdouadjia</small><i>↗</i></a></li>
-      </ul>
+      <canvas class="dots" data-dots aria-hidden="true"></canvas>
 
       <footer class="foot">
-        <span>© <span data-year>2026</span> Abdelkarim Douadjia</span>
-        <span class="hide-sm">Built with GSAP, Three.js, Lenis, Matter.js and a lot of coffee</span>
-        <a href="projects.html">All projects ↗</a>
-        <a href="#top" data-scroll-to="#top">Back to top ↑</a>
+        <div class="foot__col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/abdelkarimdouadjia" target="_blank" rel="noopener"><span>Instagram</span><small data-scramble>@abdelkarimdouadjia</small></a></li>
+            <li><a href="https://github.com/AbdelkarimDouadjia" target="_blank" rel="noopener"><span>GitHub</span><small data-scramble>AbdelkarimDouadjia</small></a></li>
+            <li><a href="https://x.com/adckerX" target="_blank" rel="noopener"><span>X.com</span><small data-scramble>@adckerX</small></a></li>
+            <li><a href="https://www.linkedin.com/in/abdelkarimdouadjia" target="_blank" rel="noopener"><span>LinkedIn</span><small data-scramble>/in/abdelkarimdouadjia</small></a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="#top" data-scroll-to="#top"><span>Home</span><small>↑</small></a></li>
+            <li><a href="#work" data-scroll-to="#work"><span>Selected work</span><small>↑</small></a></li>
+            <li><a href="#skills" data-scroll-to="#skills"><span>What I do</span><small>↑</small></a></li>
+            <li><a href="#about" data-scroll-to="#about"><span>About</span><small>↑</small></a></li>
+            <li><a href="projects.html"><span>All projects</span><small>↗</small></a></li>
+          </ul>
+        </div>
+        <div class="foot__base">
+          <span>© <span data-year>2026</span> Abdelkarim Douadjia</span>
+          <span>Designed &amp; developed by Abdelkarim</span>
+          <a href="#top" data-scroll-to="#top">Back to top ↑</a>
+        </div>
       </footer>
       <div class="foot__giant" aria-hidden="true">adcker</div>
     </section>
