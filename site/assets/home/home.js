@@ -22,12 +22,12 @@ const root = document.documentElement;
    Themes: one palette per section. The cloud shader and CSS both follow it.
    -------------------------------------------------------------------------- */
 const THEMES = {
-  hero:    { bg: "#08060f", c1: "#3a14a8", c2: "#ff4d1c", c3: "#120a33", ink: "#f4efe6", accent: "#ff5a1f", accentInk: "#08060f", light: 0 },
-  tv:      { bg: "#030805", c1: "#0d4a2e", c2: "#b6ff3b", c3: "#04140c", ink: "#eaffd6", accent: "#b6ff3b", accentInk: "#030805", light: 0 },
-  loop:    { bg: "#050a24", c1: "#1f4dff", c2: "#ff3d9a", c3: "#0a1446", ink: "#eef1ff", accent: "#ff5fae", accentInk: "#050a24", light: 0 },
-  skills:  { bg: "#efe8da", c1: "#ffd0a3", c2: "#ff8a5c", c3: "#ddd4ff", ink: "#111111", accent: "#ff4d1c", accentInk: "#ffffff", light: 1 },
-  lore:    { bg: "#150406", c1: "#7a1020", c2: "#ff8a3d", c3: "#2c0712", ink: "#ffe9df", accent: "#ff8a3d", accentInk: "#150406", light: 0 },
-  contact: { bg: "#d8ff3c", c1: "#fff26b", c2: "#3dffb0", c3: "#b2f51f", ink: "#0b0b0b", accent: "#0b0b0b", accentInk: "#d8ff3c", bit: "#7b4dff", light: 1 }
+  hero:    { bg: "#0a0a0a", c1: "#1f1f1f", c2: "#3a3a3a", c3: "#121212", ink: "#ececec", accent: "#ececec", accentInk: "#0a0a0a", light: 0 },
+  tv:      { bg: "#0a0a0a", c1: "#1f1f1f", c2: "#3a3a3a", c3: "#121212", ink: "#ececec", accent: "#ececec", accentInk: "#0a0a0a", light: 0 },
+  loop:    { bg: "#0a0a0a", c1: "#1f1f1f", c2: "#3a3a3a", c3: "#121212", ink: "#ececec", accent: "#ececec", accentInk: "#0a0a0a", light: 0 },
+  skills:  { bg: "#e8e6e1", c1: "#d6d3cc", c2: "#c4c0b8", c3: "#f2f0ec", ink: "#0a0a0a", accent: "#0a0a0a", accentInk: "#e8e6e1", light: 1 },
+  lore:    { bg: "#0a0a0a", c1: "#1f1f1f", c2: "#3a3a3a", c3: "#121212", ink: "#ececec", accent: "#ececec", accentInk: "#0a0a0a", light: 0 },
+  contact: { bg: "#0a0a0a", c1: "#1f1f1f", c2: "#3a3a3a", c3: "#121212", ink: "#ececec", accent: "#ececec", accentInk: "#0a0a0a", light: 0 }
 };
 
 function hexToRgba(hex, a) {
@@ -243,7 +243,7 @@ const gl = (() => {
         if(!gl_FrontFacing) n=-n;
         vec3 v=normalize(cameraPosition-vPos);
         float fres=pow(1.0-max(dot(n,v),0.0),2.2);
-        vec3 film=0.5+0.5*cos(6.28318*(vec3(0.0,0.33,0.67)+fres*0.9+vN*0.6+uTime*0.05));
+        vec3 film=vec3(0.55+0.45*cos(6.28318*(fres*0.9+vN*0.6+uTime*0.05)));
         vec3 base=mix(uBg*0.6,uC1,0.35+0.35*vN);
         vec3 col=mix(base,film,fres*0.85);
         col=mix(col,uC2,smoothstep(0.55,1.0,fres)*0.6);
