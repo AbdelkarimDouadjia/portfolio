@@ -10,15 +10,15 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const PLAN = [
-    ["#reel", "open"],
+    // #reel keeps its own wipes and is left alone here
     ["#profile-signal", "open"],
     // section.works is left alone: its full-screen hover images are position: fixed
     ["#working-notes", "drift"],
     ["#skills", "drift"],
     ["section.phase-shift", "open"],
     ["#journey", "drift"],
-    ["#contact", "drift"],
-    ["#mats-appendix", "drift"]
+    ["#contact", "drift"]
+    // the dotted footer (#mats-appendix) stays exactly as it was
   ];
   const items = PLAN.map(function (p) {
     const el = document.querySelector(p[0]);
