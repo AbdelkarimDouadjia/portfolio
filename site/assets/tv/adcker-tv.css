@@ -76,7 +76,7 @@
 .tvch__links a:hover { background: var(--tv-accent); color: #000; border-color: var(--tv-accent); }
 
 /* pilot: the host introduces himself */
-.tvch--pilot .tvch__media { filter: grayscale(1) contrast(1.12) brightness(.9); }
+.tvch--pilot .tvch__media { filter: grayscale(1) contrast(1.12) brightness(.9); object-position: 50% 20%; }
 .tvch--pilot .tvch__info { max-width: 60%; }
 .tvch__type::after { content: "\258C"; animation: adtv-blink 1s steps(2) infinite; color: var(--tv-accent); margin-left: 2px; }
 
