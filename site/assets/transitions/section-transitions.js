@@ -10,7 +10,6 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const PLAN = [
-    // #reel keeps its own wipes and is left alone here
     ["#profile-signal", "open"],
     // section.works is left alone: its full-screen hover images are position: fixed
     ["#working-notes", "drift"],
