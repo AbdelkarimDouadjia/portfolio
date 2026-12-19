@@ -148,7 +148,7 @@
     for (var py = step; py < oh; py += step) {
       for (var px = step; px < ow; px += step) {
         if (data[(py * ow + px) * 4 + 3] > 24) {
-          points.push({ x: px, y: py + Math.max(12, vh * 0.08) });
+          points.push({ x: px, y: py + Math.max(12, (vh - oh) / 2) });
         }
       }
     }
@@ -183,9 +183,10 @@
   function buildParticles() {
     particles = [];
     var sp = settings.spacing;
-    var S = vh * 0.1;
-    for (var q = sp; q < vw; q += sp) {
-      for (var Z = sp; Z < vh * 0.6; Z += sp) {
+    // the field fills the whole screen-sized box, edge to edge
+    var S = 0;
+    for (var q = sp / 2; q < vw; q += sp) {
+      for (var Z = sp / 2; Z < vh; Z += sp) {
         particles.push({
           x: q,
           y: Z + S,

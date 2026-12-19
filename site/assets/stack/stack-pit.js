@@ -154,3 +154,47 @@
     });
   }
 })();
+
+/* Entrance: --sp-in follows the section's arrival on screen (0 to 1), and the
+   title wipes up and scrambles once, like the titles in the works reel. */
+(function () {
+  "use strict";
+  const section = document.querySelector(".stackpit");
+  if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  section.classList.add("has-reveal");
+  const scrambleEl = section.querySelector("[data-sp-scramble]");
+  const GLYPHS = "!<>-_\\/[]{}=+*^?#01";
+  let entered = false;
+
+  function scramble(el) {
+    const text = el.textContent;
+    const start = performance.now();
+    (function step(now) {
+      const t = Math.min(1, (now - start) / 800);
+      const shown = Math.floor(t * text.length);
+      let out = text.slice(0, shown);
+      for (let k = shown; k < text.length; k++) out += text[k] === " " ? " " : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      el.textContent = out;
+      if (t < 1) requestAnimationFrame(step);
+    })(start);
+  }
+
+  let last = -1;
+  (function loop() {
+    const r = section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // 0 when the top edge is at the bottom of the screen, 1 when it reaches 15% from the top
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.85)));
+    const eased = 1 - Math.pow(1 - p, 3);
+    if (Math.abs(eased - last) > 0.001) {
+      section.style.setProperty("--sp-in", eased.toFixed(4));
+      last = eased;
+    }
+    if (!entered && p > 0.55) {
+      entered = true;
+      section.classList.add("is-in");
+      if (scrambleEl) scramble(scrambleEl);
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
