@@ -31,10 +31,10 @@ are written to `site/verification/release/`.
 
 ## Home page additions
 
-- **Adcker TV** (`site/assets/tv/`): a pinned CRT after the hero. Scrolling,
-  the arrow keys or the CH buttons flip channels: the host, the projects and a
-  finale. Channels with a generated clip (`ch-*.mp4`) play it; the others pan
-  across their still.
+- **Selected works reel** (`site/assets/reel/`): after the hero, one project
+  fills the screen at a time. Scrolling or the arrow keys wipe in the next one.
+  A project with a film (`<slug>.mp4`) plays it; the others drift across a still
+  from `stills/` until their film exists.
 - **Tools, not trophies.** (`site/assets/stack/`): the skills section, with the
   tools as Matter.js pills you can grab and throw.
 - **Dot waves** (`site/assets/waves/`): a rippling dot field behind the contact

@@ -81,8 +81,7 @@
     <link rel="stylesheet" href="assets/css/skills-section.css?v=16" />
     <link rel="stylesheet" href="assets/css/pixel-hover.css?v=8" />
     <link rel="stylesheet" href="assets/css/projects-page.css?v=2" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
-    <link rel="stylesheet" href="assets/tv/adcker-tv.css?v=1" />
+    <link rel="stylesheet" href="assets/reel/reel.css?v=1" />
     <link rel="stylesheet" href="assets/css/signal-profile.css?v=5" />
     <link rel="stylesheet" href="assets/css/hero-site-bg.css?v=2" />
     <link rel="stylesheet" href="assets/css/awwwards-polish.css?v=6" />
@@ -378,46 +377,26 @@
                     <span>Machine learning <i></i> Software engineering <i></i> Creative thinking <i></i> Always learning <i></i></span>
                 </div>
             </div>
-            <section class="adtv" id="adcker-tv" aria-labelledby="adtv-title" data-adtv data-aw-section="adcker tv">
-                <div class="adtv__pin">
-                    <div class="adtv__head">
-                        <div>
-                            <p class="adtv__eyebrow"><span class="adtv__rec"></span> Now streaming</p>
-                            <h2 class="adtv__title" id="adtv-title">adcker<span>TV</span></h2>
+            <section class="reel" id="reel" aria-label="Selected works" data-reel data-aw-section="selected works reel">
+                <div class="reel__pin">
+                    <div class="reel__slides" data-reel-slides></div>
+                    <div class="reel__dither" aria-hidden="true"></div>
+                    <div class="reel__grain" aria-hidden="true"></div>
+                    <div class="reel__ui">
+                        <div class="reel__row">
+                            <span class="reel__label">Selected works</span>
+                            <span data-reel-cur>01</span>
+                            <span>/ <span data-reel-total>06</span></span>
                         </div>
-                        <span></span>
-                        <p class="adtv__meta">Season 01 / 8 channels / Rated <b>ML</b> for machine learning</p>
-                    </div>
-                    <div class="adtv__stage">
-                        <div class="tvset">
-                            <div class="tvset__antenna" aria-hidden="true"><i></i><i></i></div>
-                            <div class="tvset__body">
-                                <div class="tvset__screen">
-                                    <div class="tvset__channels" data-tv-channels></div>
-                                    <canvas class="tvset__static" width="160" height="120" aria-hidden="true"></canvas>
-                                    <div class="tvset__scan" aria-hidden="true"></div>
-                                    <div class="tvset__live" aria-hidden="true">LIVE</div>
-                                    <div class="tvset__osd" aria-hidden="true" data-tv-osd>CH 00</div>
-                                    <div class="tvset__glass" aria-hidden="true"></div>
-                                </div>
-                                <div class="tvset__panel">
-                                    <span class="tvset__brand">adcker</span>
-                                    <div class="tvset__knob" aria-hidden="true"><i data-tv-knob></i></div>
-                                    <div class="tvset__buttons">
-                                        <button class="tvset__btn" type="button" data-tv-prev aria-label="Previous channel">CH &#9650;</button>
-                                        <button class="tvset__btn" type="button" data-tv-next aria-label="Next channel">CH &#9660;</button>
-                                    </div>
-                                    <div class="tvset__grill" aria-hidden="true"></div>
-                                    <span class="tvset__power"><i></i>on</span>
-                                </div>
-                            </div>
-                            <div class="tvset__feet" aria-hidden="true"><i></i><i></i></div>
+                        <div class="reel__bottom">
+                            <a class="reel__title" href="projects.html" data-reel-title>Sign Language Detector</a>
+                            <dl class="reel__meta">
+                                <div><dt>Stack</dt><dd data-reel-stack></dd></div>
+                                <div><dt>Type</dt><dd data-reel-type></dd></div>
+                                <div><dt>Source</dt><dd><a href="https://github.com/AbdelkarimDouadjia" target="_blank" rel="noreferrer" data-reel-git>GitHub &#8599;</a></dd></div>
+                            </dl>
                         </div>
-                        <aside class="tvguide" aria-label="TV guide">
-                            <p class="tvguide__title">tv guide <span>tonight</span></p>
-                            <ol class="tvguide__list" data-tv-guide></ol>
-                            <p class="tvguide__hint">Scroll, use <kbd>&larr;</kbd><kbd>&rarr;</kbd>, or press CH</p>
-                        </aside>
+                        <div class="reel__ticks" data-reel-ticks></div>
                     </div>
                 </div>
             </section>
@@ -798,7 +777,7 @@
     <script type="module" src="assets/js/home-studies.js?v=2"></script>
     <script src="assets/js/ascii-portrait.js?v=2" defer></script>
     <script src="assets/js/home-navigation.js" defer></script>
-    <script src="assets/tv/adcker-tv.js?v=1" defer></script>
+    <script src="assets/reel/reel.js?v=1" defer></script>
     <script type="module" src="assets/js/pixel-hover.js?v=9"></script>
     <script type="module" src="assets/js/signal-profile-reveal.js?v=9"></script>
     <script>
