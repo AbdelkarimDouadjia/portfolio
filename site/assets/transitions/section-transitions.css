@@ -1,0 +1,3 @@
+/* helpers for section-transitions.js */
+.st-drift { transform-origin: 50% 0; will-change: transform, opacity; }
+.st-open { will-change: clip-path; }

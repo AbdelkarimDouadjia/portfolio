@@ -327,19 +327,19 @@
   }
 }
 
-/* full-screen dot field: edge to edge and one screen tall */
+/* dot field: edge to edge, a little over half a screen tall */
 #mats-appendix .mats-pixi-wrap {
   width: calc(100% + 2 * var(--mats-margin));
   max-width: none;
   margin: 0 calc(-1 * var(--mats-margin));
-  height: 100svh;
-  min-height: 520px;
+  height: 58svh;
+  min-height: 340px;
 }
 @media only screen and (max-width: 1024px) {
   #mats-appendix .mats-pixi-wrap {
     width: calc(100% + 2 * var(--mats-mobile-margin, 20px));
     margin: calc(-1 * var(--mats-mobile-margin, 20px)) calc(-1 * var(--mats-mobile-margin, 20px)) 0;
-    height: 100svh;
-    min-height: 420px;
+    height: 42svh;
+    min-height: 260px;
   }
 }
