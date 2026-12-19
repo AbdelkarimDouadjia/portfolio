@@ -7,11 +7,11 @@ const output = path.join(root, "dist");
 const files = [
   "index.html", "projects.html", "project-detail.html", "about.html", "skills.html", "contact.html", "asset-manifest.json",
   "sw.js", "CNAME", "assets",
+  "ChatGPT Image Apr 28, 2026, 07_01_21 PM.png",
+  "ChatGPT Image Apr 28, 2026, 07_01_32 PM.png",
   "node_modules/three/build/three.module.min.js", "node_modules/three/LICENSE",
   "node_modules/gsap/index.js", "node_modules/gsap/gsap-core.js", "node_modules/gsap/CSSPlugin.js",
-  "node_modules/gsap/package.json", "node_modules/gsap/ScrollTrigger.js", "node_modules/gsap/Observer.js",
-  "node_modules/gsap/SplitText.js", "node_modules/gsap/ScrambleTextPlugin.js", "node_modules/gsap/utils/strings.js",
-  "node_modules/matter-js/build/matter.min.js", "node_modules/matter-js/LICENSE", "node_modules/@studio-freight/lenis/dist/lenis.mjs",
+  "node_modules/gsap/package.json", "node_modules/@studio-freight/lenis/dist/lenis.mjs",
   "node_modules/@studio-freight/lenis/package.json"
 ];
 
