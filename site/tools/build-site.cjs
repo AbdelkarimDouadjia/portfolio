@@ -12,7 +12,8 @@ const files = [
   "node_modules/three/build/three.module.min.js", "node_modules/three/LICENSE",
   "node_modules/gsap/index.js", "node_modules/gsap/gsap-core.js", "node_modules/gsap/CSSPlugin.js",
   "node_modules/gsap/package.json", "node_modules/@studio-freight/lenis/dist/lenis.mjs",
-  "node_modules/@studio-freight/lenis/package.json"
+  "node_modules/@studio-freight/lenis/package.json",
+  "node_modules/matter-js/build/matter.min.js", "node_modules/matter-js/LICENSE"
 ];
 
 for (const file of files) {

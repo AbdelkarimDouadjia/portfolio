@@ -81,11 +81,14 @@
     <link rel="stylesheet" href="assets/css/skills-section.css?v=16" />
     <link rel="stylesheet" href="assets/css/pixel-hover.css?v=8" />
     <link rel="stylesheet" href="assets/css/projects-page.css?v=2" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
+    <link rel="stylesheet" href="assets/tv/adcker-tv.css?v=1" />
     <link rel="stylesheet" href="assets/css/signal-profile.css?v=5" />
     <link rel="stylesheet" href="assets/css/hero-site-bg.css?v=2" />
     <link rel="stylesheet" href="assets/css/awwwards-polish.css?v=6" />
     <link rel="stylesheet" href="assets/css/home-refinement.css?v=6" />
-    <link rel="stylesheet" href="assets/css/typographic-practice.css?v=1" />
+    <link rel="stylesheet" href="assets/stack/stack-pit.css?v=1" />
+    <link rel="stylesheet" href="assets/waves/dot-waves.css?v=1" />
     <link rel="stylesheet" href="assets/css/site-navigation.css?v=2" />
     <!--
       Theme (#movie-bg z-index:99 over #main-wrap z-index:2) put ALL page content under a full-screen
@@ -375,6 +378,49 @@
                     <span>Machine learning <i></i> Software engineering <i></i> Creative thinking <i></i> Always learning <i></i></span>
                 </div>
             </div>
+            <section class="adtv" id="adcker-tv" aria-labelledby="adtv-title" data-adtv data-aw-section="adcker tv">
+                <div class="adtv__pin">
+                    <div class="adtv__head">
+                        <div>
+                            <p class="adtv__eyebrow"><span class="adtv__rec"></span> Now streaming</p>
+                            <h2 class="adtv__title" id="adtv-title">adcker<span>TV</span></h2>
+                        </div>
+                        <span></span>
+                        <p class="adtv__meta">Season 01 / 8 channels / Rated <b>ML</b> for machine learning</p>
+                    </div>
+                    <div class="adtv__stage">
+                        <div class="tvset">
+                            <div class="tvset__antenna" aria-hidden="true"><i></i><i></i></div>
+                            <div class="tvset__body">
+                                <div class="tvset__screen">
+                                    <div class="tvset__channels" data-tv-channels></div>
+                                    <canvas class="tvset__static" width="160" height="120" aria-hidden="true"></canvas>
+                                    <div class="tvset__scan" aria-hidden="true"></div>
+                                    <div class="tvset__live" aria-hidden="true">LIVE</div>
+                                    <div class="tvset__osd" aria-hidden="true" data-tv-osd>CH 00</div>
+                                    <div class="tvset__glass" aria-hidden="true"></div>
+                                </div>
+                                <div class="tvset__panel">
+                                    <span class="tvset__brand">adcker</span>
+                                    <div class="tvset__knob" aria-hidden="true"><i data-tv-knob></i></div>
+                                    <div class="tvset__buttons">
+                                        <button class="tvset__btn" type="button" data-tv-prev aria-label="Previous channel">CH &#9650;</button>
+                                        <button class="tvset__btn" type="button" data-tv-next aria-label="Next channel">CH &#9660;</button>
+                                    </div>
+                                    <div class="tvset__grill" aria-hidden="true"></div>
+                                    <span class="tvset__power"><i></i>on</span>
+                                </div>
+                            </div>
+                            <div class="tvset__feet" aria-hidden="true"><i></i><i></i></div>
+                        </div>
+                        <aside class="tvguide" aria-label="TV guide">
+                            <p class="tvguide__title">tv guide <span>tonight</span></p>
+                            <ol class="tvguide__list" data-tv-guide></ol>
+                            <p class="tvguide__hint">Scroll, use <kbd>&larr;</kbd><kbd>&rarr;</kbd>, or press CH</p>
+                        </aside>
+                    </div>
+                </div>
+            </section>
             <section class="signal-profile personal-intro" id="profile-signal" aria-labelledby="personal-intro-title" data-aw-section="a little about me" data-signal-sequence data-signal-natural>
                 <div class="personal-intro__inner">
                     <div class="personal-intro__copy" data-aw-reveal>
@@ -637,14 +683,20 @@
                             <div class="practice-log__foot"><span>Computer science meets applied mathematics</span><a href="https://www.linkedin.com/in/abdelkarimdouadjia" target="_blank" rel="noreferrer">academic profile</a></div>
                         </div>
                     </section>
-                    <section class="typographic-practice" id="working-set" aria-labelledby="practice-type-title" data-aw-section="skills">
-                        <div class="practice-type-heading"><h2 id="practice-type-title">Skills,<br /><em>in practice.</em></h2><p>Learning, retrieval and engineering.<br />Three parts of the same working vocabulary.</p></div>
-                        <div class="type-panel-grid">
-                            <a class="type-panel type-panel--learn" href="skills.html#learning" data-type-panel><span class="type-panel__label">Machine learning</span><div class="type-art type-art--learn" aria-hidden="true"><div class="type-reel"><span>LEARN</span><span>LEARN</span><span>LEARN</span><span>LEARN</span><span>LEARN</span><span>LEARN</span></div></div><span class="type-panel__foot">Python / PyTorch / OpenCV</span></a>
-                            <a class="type-panel type-panel--context" href="skills.html#retrieval" data-type-panel><span class="type-panel__label">Retrieval &amp; AI</span><div class="type-art type-art--context" aria-hidden="true"><span>CON</span><span>TEXT</span></div><span class="type-panel__foot">LangChain / ChromaDB / Hugging Face</span></a>
-                            <a class="type-panel type-panel--build" href="skills.html#engineering" data-type-panel><span class="type-panel__label">Software engineering</span><div class="type-art type-art--build" aria-hidden="true"><span>MAKE</span><span>IT</span><span>WORK</span></div><span class="type-panel__foot">JavaScript / React / Git / Docker</span></a>
+                    <section class="stackpit" id="working-set" aria-labelledby="stackpit-title" data-aw-section="skills">
+                        <div class="stackpit__head">
+                            <p class="stackpit__eyebrow">( skills &amp; stack )</p>
+                            <h2 class="stackpit__title" id="stackpit-title">Tools, not <em>trophies.</em></h2>
+                            <div class="stackpit__legend">
+                                <button type="button" data-legend="ml"><i class="stackpit__dot stackpit__dot--ml"></i>Machine learning</button>
+                                <button type="button" data-legend="rag"><i class="stackpit__dot stackpit__dot--rag"></i>Retrieval &amp; AI</button>
+                                <button type="button" data-legend="eng"><i class="stackpit__dot stackpit__dot--eng"></i>Engineering</button>
+                            </div>
                         </div>
-                        <a class="practice-type-link" href="skills.html">Explore my skills <img src="assets/img/arrow_diagonal_555555.svg" alt="" /></a>
+                        <div class="pit" data-pit>
+                            <div class="pit__label"><span>drag / throw / stack</span><button class="pit__reset" type="button" data-pit-reset>shake</button></div>
+                        </div>
+                        <a class="stackpit__more" href="skills.html">Explore my skills <span aria-hidden="true">&#8599;</span></a>
                     </section>
                     <section class="contact" id="contact" data-aw-section="contact">
                         <div class="row">
@@ -740,10 +792,13 @@
     <script src="assets/js/hero-site-bg-glitch.js?v=1" defer></script>
     <script src="assets/js/skills-section.js?v=12" defer></script>
     <script type="module" src="assets/js/awwwards-polish.js?v=6"></script>
-    <script type="module" src="assets/js/type-practice.js?v=1"></script>
+    <script src="node_modules/matter-js/build/matter.min.js" defer></script>
+    <script src="assets/stack/stack-pit.js?v=1" defer></script>
+    <script src="assets/waves/dot-waves.js?v=1" defer></script>
     <script type="module" src="assets/js/home-studies.js?v=2"></script>
     <script src="assets/js/ascii-portrait.js?v=2" defer></script>
     <script src="assets/js/home-navigation.js" defer></script>
+    <script src="assets/tv/adcker-tv.js?v=1" defer></script>
     <script type="module" src="assets/js/pixel-hover.js?v=9"></script>
     <script type="module" src="assets/js/signal-profile-reveal.js?v=9"></script>
     <script>

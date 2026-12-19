@@ -1,0 +1,45 @@
+/* Skills & stack: tools as physics pills you can grab and throw. */
+.stackpit {
+  --sp-bg: #e8e6e1;
+  --sp-ink: #0a0a0a;
+  --sp-line: rgba(10, 10, 10, .16);
+  --sp-mono: "JetBrains Mono", "P", monospace;
+  --sp-display: "Monument", "Arial Black", sans-serif;
+  position: relative;
+  z-index: 4;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: clamp(100px, 14vh, 150px) clamp(18px, 4vw, 64px) clamp(70px, 10vh, 110px);
+  background: var(--sp-bg);
+  color: var(--sp-ink);
+}
+.stackpit *, .stackpit *::before, .stackpit *::after { box-sizing: border-box; }
+.stackpit__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; margin-bottom: 34px; }
+.stackpit__eyebrow { grid-column: 1 / -1; margin: 0; font-family: var(--sp-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: rgba(10,10,10,.6); }
+.stackpit__title { margin: 0; font-family: var(--sp-display); font-weight: 400; font-size: clamp(40px, 7vw, 120px); line-height: .9; letter-spacing: -.012em; text-transform: uppercase; color: var(--sp-ink); }
+.stackpit__title em { font-style: normal; -webkit-text-stroke: 1.5px var(--sp-ink); color: transparent; }
+.stackpit__legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.stackpit__legend button { appearance: none; background: transparent; color: var(--sp-ink); cursor: pointer; font-family: var(--sp-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--sp-line); border-radius: 999px; padding: 8px 14px; display: flex; align-items: center; gap: 8px; transition: background .3s, color .3s; }
+.stackpit__legend button:hover, .stackpit__legend button:focus-visible { background: var(--sp-ink); color: var(--sp-bg); }
+.stackpit__dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1.5px solid currentColor; }
+.stackpit__dot--ml { background: #0a0a0a; border-color: #0a0a0a; }
+.stackpit__dot--rag { background: #8a8780; border-color: #8a8780; }
+.stackpit__dot--eng { background: #fff; }
+.stackpit__legend button:hover .stackpit__dot--ml { background: #fff; border-color: #fff; }
+
+.pit { position: relative; min-height: 600px; border-radius: 28px; border: 1px solid var(--sp-line); background: rgba(255,255,255,.32); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pit__label { position: absolute; left: 18px; right: 18px; top: 14px; display: flex; justify-content: space-between; align-items: center; font-family: var(--sp-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; z-index: 2; }
+.pit__reset { appearance: none; background: transparent; color: inherit; cursor: pointer; font-family: var(--sp-mono); font-size: 11px; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 4px 10px; }
+.pill { position: absolute; left: 0; top: 0; padding: 14px 24px; border-radius: 999px; font-family: var(--sp-display); font-size: clamp(13px, 1.25vw, 19px); text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; cursor: grab; will-change: transform; color: #fff; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); transition: filter .3s, opacity .3s; }
+.pill:active { cursor: grabbing; }
+.pill--ml { background: #0a0a0a; }
+.pill--rag { background: #8a8780; }
+.pill--eng { background: #fff; color: #0a0a0a; border: 1.5px solid #0a0a0a; }
+.pill--big { font-size: clamp(17px, 1.8vw, 26px); padding: 18px 30px; }
+.pit.is-filtered .pill { opacity: .28; }
+.pit.is-filtered .pill.is-lit { opacity: 1; }
+.stackpit__more { display: inline-flex; gap: 8px; align-items: center; margin-top: 22px; font-family: var(--sp-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--sp-ink); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+@media (max-width: 900px) { .pit { min-height: 480px; } }
+@media (max-width: 760px) { .stackpit__head { grid-template-columns: 1fr; } }
+/* the base theme clears section backgrounds; this section keeps its light paper */
+.page-content section.stackpit { background: var(--sp-bg) !important; }
