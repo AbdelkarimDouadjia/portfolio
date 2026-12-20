@@ -35,3 +35,4 @@ are written to `site/verification/release/`.
   tools as Matter.js pills you can grab and throw.
 - **Dot waves** (`site/assets/waves/`): a rippling dot field behind the contact
   section that moves away from the cursor.
+- **Scroll showcase** (`site/assets/showcase/`): the about section stacks over the hero like a card, the name zooms into the first project before the works, the works run as a horizontal film strip, "I build systems…" floods in orange, skill tapes cross into the education section, and "Tools, not trophies." arrives through a pixel dissolve. Phones keep the original works list; reduced-motion visitors get the plain page.

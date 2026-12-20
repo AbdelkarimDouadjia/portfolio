@@ -1,0 +1,132 @@
+/* Scroll showcase: six section changes on the home page.
+   A card stack (hero -> about), B zoom through the name (-> works),
+   C orange flood (I build systems...), D crossing tapes (-> education),
+   E pixel dissolve (-> skills & stack), F horizontal film strip (works).
+   showcase.js measures everything each frame, because the page scrolls a
+   translated container rather than the window. */
+
+/* A. Card stack ------------------------------------------------------- */
+.abdelkarim-clone-hero.sc-behind { position: relative; z-index: 1; transform-origin: 50% 0; will-change: transform; }
+.sc-dim { position: absolute; inset: 0; z-index: 30; background: #000; opacity: 0; pointer-events: none; }
+.hero-ticker.sc-card-top {
+  z-index: 3;
+  background: #0b0b0b;
+  border-radius: 28px 28px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 -40px 80px rgba(0, 0, 0, .7);
+}
+#profile-signal.sc-card { position: relative; z-index: 3; background: #0b0b0b !important; }
+
+/* B. Zoom through the name -------------------------------------------- */
+.sc-zoom { position: relative; z-index: 3; height: 240vh; background: #000; overflow: hidden; color: #f3f3ef; }
+.sc-zoom__pin { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; overflow: hidden; will-change: transform; }
+.sc-zoom__word {
+  position: absolute; left: 0; right: 0; top: 50%;
+  margin-top: -.55em;
+  text-align: center;
+  font: 800 9.4vw/1.1 "Monument", sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(rgba(243, 243, 239, .22), rgba(243, 243, 239, .22)), url("../img/projects/sign-language-detector.png") center 45% / cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: brightness(1.7) contrast(1.15);
+  transform-origin: 41% 50%;
+  will-change: transform;
+}
+.sc-zoom__fill {
+  position: absolute; inset: 0;
+  background: url("../img/projects/sign-language-detector.png") center / cover;
+  filter: brightness(.7);
+  opacity: 0;
+}
+.sc-zoom__shade { position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0, 0, 0, .75)); opacity: 0; }
+.sc-zoom__ring { position: absolute; left: 50%; top: 50%; width: 44vw; height: 44vw; margin: -22vw 0 0 -22vw; border: 1px solid rgba(255, 255, 255, .14); border-radius: 50%; }
+.sc-zoom__cap, .sc-zoom__next p {
+  position: absolute; margin: 0;
+  font: 400 11px/1.4 "Monument", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: rgba(243, 243, 239, .7);
+}
+.sc-zoom__cap { left: clamp(20px, 2vw, 30px); bottom: 30px; }
+.sc-zoom__cap--r { left: auto; right: clamp(20px, 2vw, 30px); }
+.sc-zoom__next { position: absolute; inset: 0; opacity: 0; }
+.sc-zoom__next p { left: clamp(20px, 2vw, 30px); top: 50%; color: #ff5a1f; }
+.sc-zoom__next h2 {
+  position: absolute; left: clamp(20px, 2vw, 30px); bottom: clamp(40px, 8vh, 90px); margin: 0;
+  font: 800 clamp(40px, 7.4vw, 120px)/.92 "Monument", sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: #f3f3ef;
+  transform: translateY(var(--sc-next-y, 40px));
+}
+
+/* C. Orange flood ----------------------------------------------------- */
+.page-content section.spotlight-story.sc-flooded::before,
+.sc-flooded .spotlight-story__reveal-canvas { display: none; }
+.sc-flood {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  width: 100%; height: 100svh; min-height: 560px;
+  background: #ff5a1f;
+  clip-path: circle(0 at 50% 100%);
+  pointer-events: none;
+  transform: translate3d(0, var(--spotlight-sticky-offset), 0);
+  will-change: transform, clip-path;
+}
+.page-content section.spotlight-story.sc-flooded .spotlight-story__inner { opacity: var(--sc-ink, 1) !important; }
+
+/* D. Crossing tapes --------------------------------------------------- */
+#journey.sc-taped { position: relative; z-index: 6; }
+.sc-tapes { position: absolute; left: 50%; top: 0; width: 0; height: 0; z-index: 10; pointer-events: none; }
+.sc-tape {
+  position: absolute; left: -65vw; top: -42px;
+  width: 130vw; height: 84px;
+  display: flex; align-items: center; overflow: hidden;
+  white-space: nowrap;
+  font: 800 clamp(22px, 2.6vw, 40px)/1 "Monument", sans-serif;
+  letter-spacing: -.01em; text-transform: uppercase;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .45);
+  will-change: transform;
+}
+.sc-tape span { display: inline-block; padding-left: 1em; }
+.sc-tape--a { background: #ff5a1f; color: #0b0b0b; z-index: 2; }
+.sc-tape--b { background: #0b0b0b; color: #f3f3ef; border-block: 1px solid #333; z-index: 1; }
+
+/* E. Pixel dissolve --------------------------------------------------- */
+.stackpit.has-reveal.sc-dissolve { clip-path: none; }
+.sc-dissolve__canvas { position: absolute; left: 0; top: 0; width: 100%; z-index: 20; pointer-events: none; display: block; }
+
+/* F. Horizontal film strip -------------------------------------------- */
+.works.sc-filmed .projects { display: none; }
+.sc-film { position: relative; width: 100vw; margin-left: calc(50% - 50vw); }
+.sc-film__pin { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; overflow: hidden; will-change: transform; }
+.sc-film__eye, .sc-film__count {
+  position: absolute; margin: 0;
+  font: 400 11px/1.4 "Monument", sans-serif; letter-spacing: .06em; text-transform: uppercase;
+}
+.sc-film__eye { left: clamp(20px, 2vw, 30px); top: 14vh; color: #ff5a1f; }
+.sc-film__count { right: clamp(20px, 2vw, 30px); bottom: calc(6vh + 16px); color: #f3f3ef; }
+.sc-film__track { position: absolute; left: 0; top: 24vh; display: flex; gap: 3.2vw; padding-left: 14vw; will-change: transform; }
+.sc-film__card { position: relative; flex: none; width: min(38vw, 600px); color: #f3f3ef; text-decoration: none; transform: skewX(var(--sc-skew, 0deg)); }
+.sc-film__ix {
+  position: absolute; left: -3.6vw; top: -7.4vh; z-index: 2;
+  font: 800 clamp(80px, 11vw, 190px)/1 "Monument", sans-serif;
+  color: transparent; -webkit-text-stroke: 1.5px #ff5a1f;
+  pointer-events: none;
+}
+.sc-film__im { height: 44vh; overflow: hidden; border-radius: 4px; background: #111; }
+.sc-film__im img { width: 124%; height: 100%; object-fit: cover; display: block; transform: translateX(var(--sc-par, 0%)); transition: filter .5s; filter: saturate(.85) brightness(.9); }
+.sc-film__card:hover .sc-film__im img, .sc-film__card:focus-visible .sc-film__im img { filter: none; }
+.sc-film__lb { display: flex; justify-content: space-between; gap: 20px; margin-top: 18px; align-items: baseline; }
+.sc-film__lb b { font: 800 clamp(18px, 1.6vw, 26px)/1.1 "Monument", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+.sc-film__lb span { font: 400 12px/1.4 "P", sans-serif; color: rgba(243, 243, 239, .6); text-align: right; max-width: 48%; }
+.sc-film__bar { position: absolute; left: clamp(20px, 2vw, 30px); right: clamp(20px, 2vw, 30px); bottom: 6vh; height: 2px; background: #222; }
+.sc-film__bar i { display: block; height: 100%; width: 100%; background: #ff5a1f; transform-origin: 0 50%; transform: scaleX(.08); }
+.sc-film__cur {
+  position: absolute; left: 0; top: 0; z-index: 5;
+  width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #ff5a1f; color: #0b0b0b;
+  font: 400 11px/1 "Monument", sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  pointer-events: none;
+  transform: scale(0); transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.sc-film__cur.is-on { transform: scale(1); }
+.sc-film__card:hover, .sc-film__card:focus, .sc-film__card:hover b { color: #f3f3ef; text-decoration: none; }

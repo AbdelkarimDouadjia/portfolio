@@ -10,12 +10,10 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const PLAN = [
-    ["#profile-signal", "open"],
-    // section.works is left alone: its full-screen hover images are position: fixed
+    // #profile-signal, #skills, #journey and the works are animated by
+    // assets/showcase/showcase.js (card stack, orange flood, tapes, film strip)
     ["#working-notes", "drift"],
-    ["#skills", "drift"],
     ["section.phase-shift", "open"],
-    ["#journey", "drift"],
     ["#contact", "drift"]
     // the dotted footer (#mats-appendix) stays exactly as it was
   ];
